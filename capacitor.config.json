@@ -1,0 +1,7 @@
+{
+  "appId": "com.scanhub.qr",
+  "appName": "SCAN HUB",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": { "allowMixedContent": false }
+}
