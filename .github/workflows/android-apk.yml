@@ -87,6 +87,20 @@ jobs:
           PY
           grep -n "application" android/app/src/main/AndroidManifest.xml
 
+      - name: Generate launcher PNGs for every Android density
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          RES="android/app/src/main/res"
+          for spec in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+            density="${spec%%:*}"
+            size="${spec##*:}"
+            mkdir -p "$RES/mipmap-$density"
+            rsvg-convert -w "$size" -h "$size" public/assets/scan-hub-icon.svg -o "$RES/mipmap-$density/ic_launcher.png"
+            cp "$RES/mipmap-$density/ic_launcher.png" "$RES/mipmap-$density/ic_launcher_round.png"
+          done
+          echo "Generated SCAN HUB PNG launcher icons for all densities."
+
 
       - name: Build debug APK
         working-directory: android
