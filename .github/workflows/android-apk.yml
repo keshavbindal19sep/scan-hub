@@ -60,8 +60,10 @@ jobs:
       - name: Apply SCAN HUB Android launcher icon
         run: |
           RES="android/app/src/main/res"
-          mkdir -p "$RES/drawable" "$RES/mipmap-anydpi-v26" "$RES/values"
+          mkdir -p "$RES/drawable" "$RES/mipmap" "$RES/mipmap-anydpi-v26" "$RES/values"
           cp android-resources/drawable/ic_launcher_foreground.xml "$RES/drawable/ic_launcher_foreground.xml"
+          cp android-resources/mipmap/ic_launcher.xml "$RES/mipmap/ic_launcher.xml"
+          cp android-resources/mipmap/ic_launcher.xml "$RES/mipmap/ic_launcher_round.xml"
           cp android-resources/mipmap-anydpi-v26/ic_launcher.xml "$RES/mipmap-anydpi-v26/ic_launcher.xml"
           cp android-resources/mipmap-anydpi-v26/ic_launcher.xml "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
           cp android-resources/values/ic_launcher_background.xml "$RES/values/ic_launcher_background.xml"
@@ -73,12 +75,12 @@ jobs:
           start = data.index("<application")
           end = data.index(">", start)
           tag = data[start:end]
-          tag = re.sub(r'android:icon="[^"]*"', 'android:icon="@drawable/ic_launcher_foreground"', tag)
-          tag = re.sub(r'android:roundIcon="[^"]*"', 'android:roundIcon="@drawable/ic_launcher_foreground"', tag)
+          tag = re.sub(r'android:icon="[^"]*"', 'android:icon="@mipmap/ic_launcher"', tag)
+          tag = re.sub(r'android:roundIcon="[^"]*"', 'android:roundIcon="@mipmap/ic_launcher_round"', tag)
           if 'android:icon=' not in tag:
-              tag += ' android:icon="@drawable/ic_launcher_foreground"'
+              tag += ' android:icon="@mipmap/ic_launcher"'
           if 'android:roundIcon=' not in tag:
-              tag += ' android:roundIcon="@drawable/ic_launcher_foreground"'
+              tag += ' android:roundIcon="@mipmap/ic_launcher_round"'
           data = data[:start] + tag + data[end:]
           manifest.write_text(data)
           print(tag)
