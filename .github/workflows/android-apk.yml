@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "assets/**"
+      - "android-resources/**"
       - "index.html"
       - "package.json"
       - "package-lock.json"
@@ -50,6 +52,15 @@ jobs:
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Apply SCAN HUB Android launcher icon
+        run: |
+          RES="android/app/src/main/res"
+          mkdir -p "$RES/drawable" "$RES/mipmap-anydpi-v26" "$RES/values"
+          cp android-resources/drawable/ic_launcher_foreground.xml "$RES/drawable/ic_launcher_foreground.xml"
+          cp android-resources/mipmap-anydpi-v26/ic_launcher.xml "$RES/mipmap-anydpi-v26/ic_launcher.xml"
+          cp android-resources/mipmap-anydpi-v26/ic_launcher.xml "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          cp android-resources/values/ic_launcher_background.xml "$RES/values/ic_launcher_background.xml"
 
       - name: Sync Android project
         run: npx cap sync android
