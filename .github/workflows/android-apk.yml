@@ -65,6 +65,25 @@ jobs:
           cp android-resources/mipmap-anydpi-v26/ic_launcher.xml "$RES/mipmap-anydpi-v26/ic_launcher.xml"
           cp android-resources/mipmap-anydpi-v26/ic_launcher.xml "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
           cp android-resources/values/ic_launcher_background.xml "$RES/values/ic_launcher_background.xml"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          data = manifest.read_text()
+          start = data.index("<application")
+          end = data.index(">", start)
+          tag = data[start:end]
+          tag = re.sub(r'android:icon="[^"]*"', 'android:icon="@drawable/ic_launcher_foreground"', tag)
+          tag = re.sub(r'android:roundIcon="[^"]*"', 'android:roundIcon="@drawable/ic_launcher_foreground"', tag)
+          if 'android:icon=' not in tag:
+              tag += ' android:icon="@drawable/ic_launcher_foreground"'
+          if 'android:roundIcon=' not in tag:
+              tag += ' android:roundIcon="@drawable/ic_launcher_foreground"'
+          data = data[:start] + tag + data[end:]
+          manifest.write_text(data)
+          print(tag)
+          PY
+          grep -n "application" android/app/src/main/AndroidManifest.xml
 
 
       - name: Build debug APK
