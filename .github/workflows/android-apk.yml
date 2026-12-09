@@ -53,6 +53,9 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Sync Android project
+        run: npx cap sync android
+
       - name: Apply SCAN HUB Android launcher icon
         run: |
           RES="android/app/src/main/res"
@@ -62,8 +65,6 @@ jobs:
           cp android-resources/mipmap-anydpi-v26/ic_launcher.xml "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
           cp android-resources/values/ic_launcher_background.xml "$RES/values/ic_launcher_background.xml"
 
-      - name: Sync Android project
-        run: npx cap sync android
 
       - name: Build debug APK
         working-directory: android
